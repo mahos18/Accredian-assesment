@@ -1,0 +1,107 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-brand-blue: #1a6fe8;
+  --color-brand-blue-dark: #1558c0;
+  --color-brand-blue-light: #3b82f6;
+
+  /* Surfaces */
+  --color-surface: #0a0a0f;
+  --color-surface-card: #111118;
+  --color-surface-elevated: #16161f;
+  --color-surface-border: #1e1e2e;
+
+  /* Text */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Animations */
+  --animate-spin: spin 1s linear infinite;
+
+  /* Background images */
+  --background-image-hero-grid: linear-gradient(
+      rgba(26, 111, 232, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(26, 111, 232, 0.05) 1px, transparent 1px);
+}
+
+/* ── Base reset ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #ffffff;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection {
+  background-color: rgba(26, 111, 232, 0.3);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #1a6fe8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Utility classes ────────────────────────────────────── */
+.font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #1a6fe8, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Spin animation (for loading spinner) ───────────────── */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ── Pulse animation (for badge dot) ───────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ── Google Fonts ───────────────────────────────────────── */
